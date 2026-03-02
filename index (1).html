@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ───────── HEADER ───────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-orb orb-1"></div>
+      <div class="header-orb orb-2"></div>
+      <h1 class="brand-title">SMART HABIT TRACKER</h1>
+      <p class="brand-sub">Designed by <span>Shivin Joshi</span></p>
+    </div>
+  </header>
+
+  <!-- ───────── MAIN CONTENT ───────── -->
+  <main class="app-main">
+
+    <!-- ══════ DASHBOARD ══════ -->
+    <section id="page-dashboard" class="page active">
+
+      <!-- Date strip -->
+      <div class="date-strip">
+        <span id="today-date"></span>
+        <span id="today-day"></span>
+      </div>
+
+      <!-- Stat cards row -->
+      <div class="stat-grid">
+        <div class="stat-card" id="stat-completion">
+          <div class="stat-ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <circle class="ring-track" cx="40" cy="40" r="32"/>
+              <circle class="ring-fill" id="ring-completion" cx="40" cy="40" r="32"/>
+            </svg>
+            <span class="ring-label" id="label-completion">0%</span>
+          </div>
+          <p class="stat-name">Today</p>
+        </div>
+        <div class="stat-card" id="stat-streak">
+          <div class="stat-big" id="label-streak">0</div>
+          <p class="stat-name">🔥 Streak</p>
+        </div>
+        <div class="stat-card" id="stat-score">
+          <div class="stat-big" id="label-score">—</div>
+          <p class="stat-name">⚡ Score</p>
+        </div>
+      </div>
+
+      <!-- Motivational banner -->
+      <div class="motive-card glass-card">
+        <span class="motive-icon">✦</span>
+        <p id="motive-text">Loading your insight…</p>
+      </div>
+
+      <!-- Mood & Energy sliders -->
+      <div class="glass-card mood-card">
+        <h3 class="card-title">Daily Check-In</h3>
+        <div class="slider-row">
+          <label>Mood <span class="slider-val" id="mood-val">5</span></label>
+          <input type="range" min="1" max="10" value="5" id="mood-slider" class="track-slider mood" />
+        </div>
+        <div class="slider-row">
+          <label>Energy <span class="slider-val" id="energy-val">5</span></label>
+          <input type="range" min="1" max="10" value="5" id="energy-slider" class="track-slider energy" />
+        </div>
+        <button class="btn-primary" id="save-checkin">Save Check-In</button>
+      </div>
+
+      <!-- Badges -->
+      <div class="glass-card">
+        <h3 class="card-title">Achievements</h3>
+        <div class="badge-row" id="badge-row">
+          <div class="badge locked" data-tip="Complete 1 habit">🌱</div>
+          <div class="badge locked" data-tip="3-day streak">🔥</div>
+          <div class="badge locked" data-tip="7-day streak">⚡</div>
+          <div class="badge locked" data-tip="Score &gt; 80">🏆</div>
+          <div class="badge locked" data-tip="30-day streak">🌙</div>
+          <div class="badge locked" data-tip="All habits done">💎</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════ HABITS ══════ -->
+    <section id="page-habits" class="page">
+      <div class="habits-header">
+        <h2 class="section-title">My Habits</h2>
+        <span class="habits-count" id="habits-count">0 habits</span>
+      </div>
+      <div id="habit-list" class="habit-list"></div>
+      <div id="empty-habits" class="empty-state">
+        <div class="empty-icon">🌀</div>
+        <p>No habits yet. Add your first one!</p>
+      </div>
+    </section>
+
+    <!-- ══════ ANALYTICS ══════ -->
+    <section id="page-analytics" class="page">
+      <h2 class="section-title">Analytics</h2>
+      <div class="glass-card chart-card">
+        <h3 class="card-title">Weekly Completion</h3>
+        <canvas id="chart-weekly"></canvas>
+      </div>
+      <div class="glass-card chart-card">
+        <h3 class="card-title">Mood vs Productivity</h3>
+        <canvas id="chart-mood"></canvas>
+      </div>
+      <div class="glass-card chart-card">
+        <h3 class="card-title">Monthly Productivity</h3>
+        <canvas id="chart-monthly"></canvas>
+      </div>
+    </section>
+
+    <!-- ══════ AI INSIGHTS ══════ -->
+    <section id="page-ai" class="page">
+      <h2 class="section-title">AI Insights</h2>
+      <div id="ai-cards" class="ai-cards"></div>
+    </section>
+
+  </main>
+
+  <!-- ───────── FLOATING ADD BUTTON ───────── -->
+  <button class="fab" id="fab" title="Add Habit">+</button>
+
+  <!-- ───────── BOTTOM NAV ───────── -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="dashboard">
+      <span class="nav-icon">◈</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-page="habits">
+      <span class="nav-icon">⊞</span>
+      <span>Habits</span>
+    </button>
+    <button class="nav-btn" data-page="analytics">
+      <span class="nav-icon">◉</span>
+      <span>Stats</span>
+    </button>
+    <button class="nav-btn" data-page="ai">
+      <span class="nav-icon">✦</span>
+      <span>AI</span>
+    </button>
+  </nav>
+
+  <!-- ───────── ADD HABIT MODAL ───────── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal glass-card">
+      <h3 class="modal-title">New Habit</h3>
+      <div class="input-group">
+        <input type="text" id="habit-name" placeholder="Habit name…" maxlength="40" />
+      </div>
+      <div class="icon-picker" id="icon-picker">
+        <span data-icon="💧">💧</span><span data-icon="📚">📚</span>
+        <span data-icon="🏃">🏃</span><span data-icon="🧘">🧘</span>
+        <span data-icon="🍎">🍎</span><span data-icon="✍️">✍️</span>
+        <span data-icon="💤">💤</span><span data-icon="🎯">🎯</span>
+        <span data-icon="🎵">🎵</span><span data-icon="🌿">🌿</span>
+        <span data-icon="💪">💪</span><span data-icon="🧠">🧠</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn-primary" id="modal-add">Add Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
